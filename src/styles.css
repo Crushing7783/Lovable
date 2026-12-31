@@ -1,0 +1,181 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * "Ancient archive": warm ink surfaces, parchment text, gold leaf accents and
+ * hairline borders. The app is dark only, so :root holds the single palette.
+ */
+
+@theme inline {
+  --font-sans: "Spectral", "Iowan Old Style", Georgia, serif;
+  --font-serif: "Spectral", "Iowan Old Style", Georgia, serif;
+  --font-display: "Marcellus", "Palatino Linotype", Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-electric: var(--electric);
+  --color-shadow-element: var(--shadow-element);
+  --color-beast: var(--beast);
+  --color-flora: var(--flora);
+  --color-metal: var(--metal);
+  --color-aero: var(--aero);
+  --color-light-element: var(--light-element);
+  --color-toxin: var(--toxin);
+  --color-rise: var(--rise);
+  --color-fall: var(--fall);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.375rem;
+
+  --background: oklch(0.165 0.012 65);
+  --foreground: oklch(0.925 0.022 85);
+  --card: oklch(0.202 0.015 65);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.215 0.017 65);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.79 0.11 83);
+  --primary-foreground: oklch(0.18 0.025 70);
+  --secondary: oklch(0.255 0.02 68);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.245 0.017 66);
+  --muted-foreground: oklch(0.74 0.028 80);
+  --accent: oklch(0.275 0.028 74);
+  --accent-foreground: oklch(0.95 0.025 88);
+  --destructive: oklch(0.66 0.16 32);
+  --destructive-foreground: oklch(0.97 0.01 85);
+  --border: oklch(0.79 0.11 83 / 18%);
+  --input: oklch(0.79 0.11 83 / 28%);
+  --ring: oklch(0.79 0.11 83 / 70%);
+
+  --electric: oklch(0.82 0.095 225);
+  --shadow-element: oklch(0.76 0.09 305);
+  --beast: oklch(0.74 0.11 50);
+  --flora: oklch(0.79 0.11 148);
+  --metal: oklch(0.81 0.018 245);
+  --aero: oklch(0.84 0.075 190);
+  --light-element: oklch(0.93 0.085 98);
+  --toxin: oklch(0.75 0.12 350);
+  --rise: oklch(0.79 0.11 155);
+  --fall: oklch(0.72 0.14 32);
+
+  --chart-1: oklch(0.79 0.11 83);
+  --chart-2: oklch(0.72 0.12 35);
+  --chart-3: oklch(0.8 0.095 225);
+  --chart-4: oklch(0.76 0.1 155);
+  --chart-5: oklch(0.74 0.1 310);
+  --chart-6: oklch(0.9 0.025 90);
+
+  --sidebar: oklch(0.138 0.01 62);
+  --sidebar-foreground: oklch(0.83 0.026 82);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.245 0.026 74);
+  --sidebar-accent-foreground: oklch(0.95 0.025 88);
+  --sidebar-border: oklch(0.79 0.11 83 / 16%);
+  --sidebar-ring: var(--ring);
+}
+
+/* A framed leaf: gold hairline outside, a fainter one inset like a book plate. */
+@utility plate {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--card);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid color-mix(in oklab, var(--primary) 7%, transparent);
+    border-radius: calc(var(--radius) - 2px);
+    pointer-events: none;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    background-image: radial-gradient(
+      ellipse 80% 55% at 60% -5%,
+      color-mix(in oklab, var(--primary) 9%, transparent),
+      transparent 70%
+    );
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-variant-numeric: lining-nums;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+    line-height: 1.25;
+  }
+}
